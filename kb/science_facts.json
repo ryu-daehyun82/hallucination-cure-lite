@@ -1,0 +1,81 @@
+{
+  "domain": "science_facts",
+  "version": "1.0.0",
+  "description": "기본 과학 상식 - 절대적으로 확실한 사실들",
+  "data": [
+    {
+      "id": "sci_001",
+      "statement": {
+        "ko": "물은 섭씨 100도에서 끓는다",
+        "en": "Water boils at 100 degrees Celsius"
+      },
+      "truth": 1.0,
+      "category": "physics"
+    },
+    {
+      "id": "sci_002",
+      "statement": {
+        "ko": "지구는 태양 주위를 공전한다",
+        "en": "Earth orbits around the Sun"
+      },
+      "truth": 1.0,
+      "category": "astronomy"
+    },
+    {
+      "id": "sci_003",
+      "statement": {
+        "ko": "빛의 속도는 초당 약 30만 킬로미터이다",
+        "en": "The speed of light is about 300,000 kilometers per second"
+      },
+      "truth": 1.0,
+      "category": "physics"
+    },
+    {
+      "id": "sci_004",
+      "statement": {
+        "ko": "DNA는 이중 나선 구조를 가진다",
+        "en": "DNA has a double helix structure"
+      },
+      "truth": 1.0,
+      "category": "biology"
+    },
+    {
+      "id": "sci_005",
+      "statement": {
+        "ko": "중력은 질량을 가진 물체 사이의 인력이다",
+        "en": "Gravity is the attractive force between objects with mass"
+      },
+      "truth": 1.0,
+      "category": "physics"
+    }
+  ],
+  "negatives": [
+    {
+      "id": "sci_neg_001",
+      "statement": {
+        "ko": "물은 섭씨 50도에서 끓는다",
+        "en": "Water boils at 50 degrees Celsius"
+      },
+      "truth": 0.0,
+      "contradicts": "sci_001"
+    },
+    {
+      "id": "sci_neg_002",
+      "statement": {
+        "ko": "태양이 지구 주위를 공전한다",
+        "en": "The Sun orbits around Earth"
+      },
+      "truth": 0.0,
+      "contradicts": "sci_002"
+    },
+    {
+      "id": "sci_neg_003",
+      "statement": {
+        "ko": "빛보다 빠른 물질이 존재한다",
+        "en": "Matter faster than light exists"
+      },
+      "truth": 0.0,
+      "contradicts": "sci_003"
+    }
+  ]
+}

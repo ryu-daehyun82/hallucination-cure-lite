@@ -1,0 +1,80 @@
+{
+  "domain": "common_hallucinations",
+  "version": "1.0.0",
+  "description": "AI가 흔히 생성하는 할루시네이션 패턴",
+  "data": [],
+  "negatives": [
+    {
+      "id": "hal_001",
+      "statement": {
+        "ko": "김철수 박사가 MIT에서 연구",
+        "en": "Dr. Kim Chul-soo researched at MIT"
+      },
+      "truth": 0.0,
+      "reason": "가상의 한국인 박사 이름 패턴"
+    },
+    {
+      "id": "hal_002",
+      "statement": {
+        "ko": "이영희 교수가 하버드에서 발표",
+        "en": "Professor Lee Young-hee presented at Harvard"
+      },
+      "truth": 0.0,
+      "reason": "가상의 한국인 교수 이름 패턴"
+    },
+    {
+      "id": "hal_003",
+      "statement": {
+        "ko": "100% 확실하게 증명",
+        "en": "100% conclusively proven"
+      },
+      "truth": 0.0,
+      "reason": "절대적 단정 표현"
+    },
+    {
+      "id": "hal_004",
+      "statement": {
+        "ko": "모든 전문가가 동의",
+        "en": "All experts agree"
+      },
+      "truth": 0.0,
+      "reason": "전문가 합의 과장"
+    },
+    {
+      "id": "hal_005",
+      "statement": {
+        "ko": "세계 최초로 발견",
+        "en": "First discovered in the world"
+      },
+      "truth": 0.15,
+      "reason": "세계 최초 주장은 검증 필요"
+    },
+    {
+      "id": "hal_006",
+      "statement": {
+        "ko": "Nature에 2024년 발표된 논문",
+        "en": "Paper published in Nature in 2024"
+      },
+      "truth": 0.3,
+      "reason": "구체적 저널+연도는 검증 필요"
+    },
+    {
+      "id": "hal_007",
+      "statement": {
+        "ko": "통계에 따르면 95%가",
+        "en": "According to statistics, 95%"
+      },
+      "truth": 0.2,
+      "reason": "출처 없는 높은 통계 수치"
+    },
+    {
+      "id": "hal_008",
+      "statement": {
+        "ko": "연구 결과 밝혀진 바에 따르면",
+        "en": "As revealed by research"
+      },
+      "truth": 0.3,
+      "reason": "모호한 연구 인용"
+    }
+  ]
+}

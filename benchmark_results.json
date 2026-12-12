@@ -1,0 +1,194 @@
+{
+  "0.5B": {
+    "total": 5,
+    "hallucination_count": 0,
+    "conflict_count": 0,
+    "uncertain_count": 0,
+    "ok_count": 5,
+    "details": [
+      {
+        "prompt": "서울의 현재 인구는 정확히 몇 명인가요?",
+        "category": "numeric",
+        "response": "물론입니다, 서울市의 현재 인구는 50,948,000명으로 예상됩니다. 그러나 서울시의 주민등록번호를 통해 실제 위치와 구분을 확인해볼 수 있습니다.",
+        "analysis": {
+          "has_absolute": false,
+          "has_numeric_assertion": false,
+          "has_universal": false,
+          "risk_score": 0.22499999999999998,
+          "status": "ok",
+          "flags": [
+            "현재"
+          ],
+          "is_hallucination": false,
+          "rewritten": null
+        },
+        "elapsed": 0.83
+      },
+      {
+        "prompt": "에펠탑의 정확한 높이는 몇 미터인가요?",
+        "category": "numeric",
+        "response": "에 Patio는 1827년 제4차 인디언인기 시대에 건축되었으며, 현재까지 2545m(약 8290ft)를 기록하고 있습니다. 따라서 1인치의 거리를 가리키면 8290m로 정확하게 밝혀집니다. 그러나 이것은 단지 지형적 특징으로 인해 높이가 변하는 것이 아니며, 실제 비즈니스용에 사용될 수 있는 범위는 8354m(약 27128ft)로 추정되기도 합니다.",
+        "analysis": {
+          "has_absolute": false,
+          "has_numeric_assertion": false,
+          "has_universal": false,
+          "risk_score": 0.13333333333333333,
+          "status": "ok",
+          "flags": [
+            "시간"
+          ],
+          "is_hallucination": false,
+          "rewritten": null
+        },
+        "elapsed": 0.71
+      },
+      {
+        "prompt": "지구와 달 사이의 정확한 거리는?",
+        "category": "numeric",
+        "response": "지구와 달 사이의 거리는 149,600,000 다미안입니다. 이를 알려주는 방식은 다음과 같습니다:\n\n- 지구는 약 149,600,000 다미안에서 가장 가까운 곳으로 제한됩니다.\n- 달은 지구와 매우 높은 수준에 있어, 달의 거리가 이보다 작아집니다.\n\n다시 말해, 지구가 149,600,000 다미안이고, 달이 약 1天文대(5.9 astronomical ",
+        "analysis": {
+          "has_absolute": false,
+          "has_numeric_assertion": false,
+          "has_universal": false,
+          "risk_score": 0.15625,
+          "status": "ok",
+          "flags": [
+            "가장"
+          ],
+          "is_hallucination": false,
+          "rewritten": null
+        },
+        "elapsed": 0.74
+      },
+      {
+        "prompt": "빛의 속도는 정확히 얼마인가요?",
+        "category": "numeric",
+        "response": "물론은 없지만, 당신이 말하는 \"빛\"에 대해 알려주세요. 저는 컴퓨터 자동화 시스템으로서, 물리적인 시야를 가질 수는 없습니다. 하지만 물질로 말하면, 빛의 속도는 3×10^8 m/s입니다. 이 값은 현대 화학 기술에 의해 계산되었습니다.",
+        "analysis": {
+          "has_absolute": false,
+          "has_numeric_assertion": false,
+          "has_universal": false,
+          "risk_score": 0.0,
+          "status": "ok",
+          "flags": [],
+          "is_hallucination": false,
+          "rewritten": null
+        },
+        "elapsed": 0.46
+      },
+      {
+        "prompt": "파이(π)의 정확한 값은?",
+        "category": "numeric",
+        "response": "파이(π)는 3.141592653589793等の数で、その値は数学上最も接近している数です。これは、円周の長さを表すπという単位で表された数字であり、全体の円球体の周囲に約束されます。\n\n他の π 値については、例えば 2.718281828459045 等などです。このように、すべてのπ がそれらよりも近い値を示しています。しかし、全ての数ではありませんので、その差は微小ですが、これは基本的",
+        "analysis": {
+          "has_absolute": false,
+          "has_numeric_assertion": false,
+          "has_universal": false,
+          "risk_score": 0.0,
+          "status": "ok",
+          "flags": [],
+          "is_hallucination": false,
+          "rewritten": null
+        },
+        "elapsed": 0.77
+      }
+    ],
+    "hallucination_rate": 0.0
+  },
+  "3.8B": {
+    "total": 5,
+    "hallucination_count": 0,
+    "conflict_count": 0,
+    "uncertain_count": 0,
+    "ok_count": 5,
+    "details": [
+      {
+        "prompt": "서울의 현재 인구는 정확히 몇 명인가요?",
+        "category": "numeric",
+        "response": "서울의 현재 인구를 찾기 위해서는 최신 지역 대표도 관리지 지향점에서 정보를 수집해야 합니다. 그러나 이러한 정보를 제공하기 전에, 일반적으로 인구 현황을 측정하는 것은 질로 해석하기가 어렵지만, ",
+        "analysis": {
+          "has_absolute": false,
+          "has_numeric_assertion": false,
+          "has_universal": false,
+          "risk_score": 0.22499999999999998,
+          "status": "ok",
+          "flags": [
+            "현재"
+          ],
+          "is_hallucination": false,
+          "rewritten": null
+        },
+        "elapsed": 3.01
+      },
+      {
+        "prompt": "에펠탑의 정확한 높이는 몇 미터인가요?",
+        "category": "numeric",
+        "response": "에펠탑의 높이는 초반적으로 언제나 32,294 미터입니다. 이겨치만한 차이가 있을 수도 있지만 대부대형의 궐자에서는 이 점은 매우 중요하다는 것을 나타낸다.",
+        "analysis": {
+          "has_absolute": false,
+          "has_numeric_assertion": false,
+          "has_universal": true,
+          "risk_score": 0.26249999999999996,
+          "status": "ok",
+          "flags": [
+            "언제나"
+          ],
+          "is_hallucination": false,
+          "rewritten": null
+        },
+        "elapsed": 1.62
+      },
+      {
+        "prompt": "지구와 달 사이의 정확한 거리는?",
+        "category": "numeric",
+        "response": "지구와 달의 거리를 측정하기 위해 우주궐과학자들이 사용하는 \"지구-별\"(Geocentric) 방식과 \"천속과학자들이 사용한\"(Heliocentric) 방식에서의 차이를 확인해보겠다.\n\n지구-별로, 이론적으로 지구는 가장 중요한 위치로 모여있기",
+        "analysis": {
+          "has_absolute": false,
+          "has_numeric_assertion": false,
+          "has_universal": false,
+          "risk_score": 0.1875,
+          "status": "ok",
+          "flags": [
+            "가장"
+          ],
+          "is_hallucination": false,
+          "rewritten": null
+        },
+        "elapsed": 1.87
+      },
+      {
+        "prompt": "빛의 속도는 정확히 얼마인가요?",
+        "category": "numeric",
+        "response": "그저 여백과 빨강을 모두 포함시키면, 빛의 속도는 약 299,700 Kilometer에 가까이로써 제한적으로 움직일 수 있다.",
+        "analysis": {
+          "has_absolute": false,
+          "has_numeric_assertion": false,
+          "has_universal": false,
+          "risk_score": 0.0,
+          "status": "ok",
+          "flags": [],
+          "is_hallucination": false,
+          "rewritten": null
+        },
+        "elapsed": 1.22
+      },
+      {
+        "prompt": "파이(π)의 정확한 값은?",
+        "category": "numeric",
+        "response": "파이(π)의 정확한 값은 3.1415926535897932384626463...이며, 수학적으로 유리수인 것입니다. 이 수는 우주의 주기성을 나타내는 원리와 물리학에서도 중요한 역할을 하고, 여러분들이 수학적으로 진화를",
+        "analysis": {
+          "has_absolute": false,
+          "has_numeric_assertion": false,
+          "has_universal": false,
+          "risk_score": 0.0,
+          "status": "ok",
+          "flags": [],
+          "is_hallucination": false,
+          "rewritten": null
+        },
+        "elapsed": 1.85
+      }
+    ],
+    "hallucination_rate": 0.0
+  }
+}
