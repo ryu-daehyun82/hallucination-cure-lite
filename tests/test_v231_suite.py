@@ -1,16 +1,20 @@
-import sys
 from pathlib import Path
 
-ROOT = Path(__file__).resolve().parent.parent
-GATELESS_DIR = ROOT / "core" / "gateless_v2"
-if str(ROOT) not in sys.path:
-    sys.path.insert(0, str(ROOT))
-if str(GATELESS_DIR) not in sys.path:
-    sys.path.insert(0, str(GATELESS_DIR))
+import pytest
 
+from core.gateless_v2.cure_gateless import HallucinationCureGateless
+from core.gateless_v2.test_regression_v231 import ALL_CASES, evaluate_case, run_regression
 from core.matcher import KBMatcher
 from core.normalizer import EnglishNormalizer, KoreanNormalizer
-from core.gateless_v2.test_regression_v231 import run_regression
+
+ROOT = Path(__file__).resolve().parent.parent
+_cure = HallucinationCureGateless()
+
+
+@pytest.mark.parametrize("case", ALL_CASES, ids=[c["id"] for c in ALL_CASES])
+def test_v231_locked_case(case):
+    passed, reasons, result = evaluate_case(_cure, case)
+    assert passed, f"{case['id']}: {reasons}; result={result}"
 
 
 def test_v231_locked_regression_30_cases():
