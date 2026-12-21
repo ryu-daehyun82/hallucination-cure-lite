@@ -15,7 +15,12 @@ v2.3.1 기준:
 import sys
 from typing import List, Dict, Any
 
-from cure_gateless import HallucinationCureGateless, Status
+try:
+    from core.gateless_v2.cure_gateless import HallucinationCureGateless, Status
+except ModuleNotFoundError as exc:
+    if exc.name != "core":
+        raise
+    from cure_gateless import HallucinationCureGateless, Status
 
 
 # ═══════════════════════════════════════════════════════════════════
@@ -292,6 +297,26 @@ CONFLICT_CASES = [
 ALL_CASES = OK_CASES + UNCERTAIN_CASES + CONFLICT_CASES
 
 
+def evaluate_case(cure: HallucinationCureGateless, case: Dict[str, Any]) -> tuple[bool, List[str], Any]:
+    """Evaluate one locked case using the same checks as the CLI runner."""
+    result = cure.cure(case["text"])
+    risk = result.risk_final
+    status = result.status.value
+    flags = result.metadata.get("flags", [])
+
+    errors = []
+    if status != case["status"]:
+        errors.append(f"STATUS: got {status}, expected {case['status']}")
+    if "risk_min" in case and risk < case["risk_min"]:
+        errors.append(f"RISK TOO LOW: {risk:.2f} < {case['risk_min']}")
+    if "risk_max" in case and risk > case["risk_max"]:
+        errors.append(f"RISK TOO HIGH: {risk:.2f} > {case['risk_max']}")
+    if case.get("flags") and not any(f in flags for f in case["flags"]):
+        errors.append(f"FLAGS MISSING: expected one of {case['flags']}, got {flags}")
+
+    return not errors, errors, result
+
+
 def run_regression(verbose: bool = True) -> Dict[str, Any]:
     """회귀 테스트 실행"""
     cure = HallucinationCureGateless()
@@ -299,34 +324,17 @@ def run_regression(verbose: bool = True) -> Dict[str, Any]:
     passed = 0
     failed = 0
     failures = []
+    results = []
     
     for case in ALL_CASES:
-        result = cure.cure(case["text"])
+        case_passed, errors, result = evaluate_case(cure, case)
         risk = result.risk_final
         status = result.status.value
         flags = result.metadata.get("flags", [])
-        
-        errors = []
-        
-        # 상태 검증
-        if status != case["status"]:
-            errors.append(f"STATUS: got {status}, expected {case['status']}")
-        
-        # 리스크 하한 검증
-        if "risk_min" in case and risk < case["risk_min"]:
-            errors.append(f"RISK TOO LOW: {risk:.2f} < {case['risk_min']}")
-        
-        # 리스크 상한 검증
-        if "risk_max" in case and risk > case["risk_max"]:
-            errors.append(f"RISK TOO HIGH: {risk:.2f} > {case['risk_max']}")
-        
-        # 필수 플래그 검증 (하나라도 있으면 OK)
-        if case.get("flags"):
-            found = any(f in flags for f in case["flags"])
-            if not found:
-                errors.append(f"FLAGS MISSING: expected one of {case['flags']}, got {flags}")
-        
-        if errors:
+        results.append({"id": case["id"], "passed": case_passed, "errors": errors,
+                        "actual": {"status": status, "risk": risk, "flags": flags}})
+
+        if not case_passed:
             failed += 1
             failures.append({
                 "id": case["id"],
@@ -348,6 +356,7 @@ def run_regression(verbose: bool = True) -> Dict[str, Any]:
         "passed": passed,
         "failed": failed,
         "failures": failures,
+        "results": results,
         "success_rate": passed / len(ALL_CASES) * 100
     }
     
